@@ -1,0 +1,431 @@
+/* -----------------------------------------
+   GENERAL PAGE STYLE
+   Change the colours here if you want!
+------------------------------------------ */
+:root {
+  --blossom: #F7C6D0;
+  --deep-pink: #b95f7a;
+  --soft-pink: #fce7ec;
+  --wine: #803b50;
+  --green: #70b77e;
+  --ink: #713c4c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--blossom);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  overflow-x: hidden;
+}
+
+/* The hearts stay behind the website and don't block clicks. */
+.hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -35px;
+  color: #e88fa9;
+  opacity: 0;
+  animation: float-up linear forwards;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.55; }
+  100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+}
+
+.site {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 48px 22px;
+  display: grid;
+  place-items: center;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  text-align: center;
+  animation: page-in 0.55s ease both;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  margin: 12px 0;
+  color: var(--wine);
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+  font-weight: normal;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--deep-pink);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font: 0.72rem Arial, sans-serif;
+}
+
+.page-subtitle, .question-message {
+  color: #96576a;
+  font-size: 1rem;
+}
+
+/* -----------------------------------------
+   QUESTION PAGE
+------------------------------------------ */
+.intro-photo {
+  width: 190px;
+  height: 190px;
+  margin: 0 auto 15px;
+  padding: 7px;
+  background: #fff8f8;
+  box-shadow: 0 7px 22px #9f536522;
+  transform: rotate(-2deg);
+}
+
+.intro-photo img, .photo-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-fallback {
+  display: none;
+  place-items: center;
+  padding: 12px;
+  background: #fce4e9;
+  color: #a56b7a;
+  font: 0.9rem Arial, sans-serif;
+}
+
+.cute-doodle {
+  margin: 8px 0;
+  color: var(--deep-pink);
+  font-size: 2.3rem;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  min-height: 62px;
+  margin-top: 22px;
+}
+
+.button {
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 30px;
+  font: bold 1rem Arial, sans-serif;
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.2s ease;
+}
+
+.button:hover, .gift-card:hover {
+  filter: brightness(1.04);
+}
+
+.yes-button {
+  background: var(--green);
+  color: white;
+  transform-origin: center;
+}
+
+.no-button {
+  background: #a94750;
+  color: white;
+}
+
+/* -----------------------------------------
+   GIFT PAGE
+------------------------------------------ */
+.gift-doodle {
+  margin: 25px 0 12px;
+  font-size: 3rem;
+}
+
+.gift-grid {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 30px);
+  flex-wrap: wrap;
+  margin: 35px auto 10px;
+}
+
+.gift-card {
+  width: 150px;
+  min-height: 150px;
+  border: 1px solid #e8a9b8;
+  border-radius: 14px;
+  background: #f8dce3;
+  color: #a65370;
+  box-shadow: 0 8px 20px #9f536522;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font: bold 0.85rem Arial, sans-serif;
+  letter-spacing: 0.08em;
+  transition: transform 0.2s ease;
+}
+
+.gift-card:hover {
+  transform: translateY(-5px);
+}
+
+.gift-emoji {
+  font-size: 3.2rem;
+}
+
+/* -----------------------------------------
+   PHOTOBOOTH STRIPS
+   Add memory1.jpg through memory8.jpg to
+   the same GitHub folder as index.html.
+------------------------------------------ */
+.photo-booth {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 30px auto;
+}
+
+.photo-strip {
+  width: 178px;
+  padding: 10px 10px 13px;
+  background: #fffafa;
+  box-shadow: 0 8px 22px #9f536522;
+}
+
+.photo-strip:nth-child(1) { transform: rotate(-3deg); }
+.photo-strip:nth-child(2) { transform: rotate(3deg); }
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 8px;
+  background: #f4dce2;
+  overflow: hidden;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-frame img:not([src]),
+.photo-frame img[src=""] {
+  visibility: hidden;
+}
+
+.photo-frame span {
+  position: absolute;
+  right: 7px;
+  bottom: 3px;
+  color: #c76d88;
+  font-size: 1rem;
+}
+
+.photo-strip small {
+  display: block;
+  padding-top: 3px;
+  color: #a66c7c;
+  font: 0.65rem Arial, sans-serif;
+  letter-spacing: 0.08em;
+}
+
+/* -----------------------------------------
+   MUSIC PAGE
+------------------------------------------ */
+.music-layout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  max-width: 650px;
+  margin: 32px auto 24px;
+}
+
+.record-card {
+  width: 44%;
+  min-width: 190px;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  background: #f8dce3;
+  border-radius: 5px;
+  box-shadow: 0 8px 22px #9f536522;
+}
+
+.record {
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: repeating-radial-gradient(circle, #171719 0 3px, #29292d 4px 5px, #111 6px 8px);
+  box-shadow: 0 5px 12px #0003;
+  animation: record-spin 9s linear infinite;
+  animation-play-state: paused;
+}
+
+.record-card:hover .record {
+  animation-play-state: running;
+}
+
+.record-label {
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #d7a4aa;
+  color: #7d3f52;
+  font: 1.4rem Georgia, serif;
+}
+
+@keyframes record-spin {
+  to { transform: rotate(360deg); }
+}
+
+.song-card {
+  width: 56%;
+  min-width: 230px;
+  padding: 12px;
+  background: #f8dce3;
+  box-shadow: 0 8px 22px #9f536522;
+  text-align: left;
+}
+
+.album-art {
+  min-height: 150px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #edb3a0, #9f4553 65%, #552c3a);
+  color: #fff7f5;
+}
+
+.album-title {
+  font: bold clamp(1.4rem, 4vw, 2rem) Arial, sans-serif;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.album-artist {
+  font: 0.6rem Arial, sans-serif;
+  letter-spacing: 0.16em;
+}
+
+.song-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 2px 8px;
+  color: var(--wine);
+}
+
+.song-details span {
+  color: #9c6978;
+  font: 0.8rem Arial, sans-serif;
+}
+
+.spotify-player {
+  display: block;
+  border: 0;
+  border-radius: 12px;
+}
+
+/* -----------------------------------------
+   LETTER PAGE
+------------------------------------------ */
+.letter-paper {
+  position: relative;
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 42px clamp(22px, 6vw, 55px);
+  background: #fffafa;
+  color: #67434c;
+  box-shadow: 0 9px 28px #9f536522;
+  text-align: left;
+  font: italic 1.05rem/1.9 Georgia, serif;
+  overflow: hidden;
+}
+
+.letter-paper p {
+  position: relative;
+  z-index: 1;
+}
+
+.letter-greeting {
+  font-size: 1.3rem;
+}
+
+.letter-signoff {
+  margin-top: 30px;
+}
+
+.letter-signature {
+  color: #a65370;
+  font-size: 1.2rem;
+}
+
+.kiss {
+  position: absolute;
+  color: #e87991;
+  opacity: 0.45;
+  font-size: 2rem;
+  transform: rotate(-20deg);
+}
+
+.kiss-one { top: 8px; right: 18px; }
+.kiss-two { bottom: 8px; left: 18px; transform: rotate(18deg); }
+
+.back-button {
+  margin: 10px auto 0;
+  background: #c65e83;
+  color: white;
+  min-width: 120px;
+}
+
+/* Make the layout fit smaller phone screens too. */
+@media (max-width: 560px) {
+  .site { padding: 30px 16px; }
+  .music-layout { flex-direction: column; }
+  .record-card, .song-card { width: min(100%, 340px); }
+  .record-card { min-width: 0; width: 220px; }
+  .gift-card { width: 125px; min-height: 130px; }
+  .photo-strip { width: min(42vw, 165px); }
+}

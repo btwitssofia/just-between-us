@@ -1,141 +1,141 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A little surprise ♡</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <!-- Floating hearts are added here by JavaScript -->
-  <div class="hearts" aria-hidden="true"></div>
 
-  <main class="site">
+<!-- Floating hearts -->
+<div class="hearts" aria-hidden="true"></div>
 
-    <!-- PAGE 1: THE QUESTION -->
-    <section id="questionPage" class="page active">
-      <div class="intro-photo">
-        <!-- Upload your cat-and-dog picture to GitHub as photo.jpg -->
-        <img src="photo.jpg" alt="A favourite picture" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-        <div class="photo-fallback">Your picture goes here ♡</div>
+<main class="site">
+
+  <!-- PAGE 1: THE QUESTION -->
+  <section id="questionPage" class="page active">
+    <div class="intro-photo">
+      <!-- Replace this with your picture URL -->
+      <img src="sofjik.jpg" alt="A favourite picture"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+      <div class="photo-fallback">Your picture goes here ♡</div>
+    </div>
+
+    <div class="cute-doodle">૮ ˶ᵔ ᵕ ᵔ˶ ა</div>
+    <h1 id="question">Will you be my girlfriend? ♥</h1>
+    <p id="questionMessage" class="question-message">
+      I have a little surprise for you...
+    </p>
+
+    <div class="buttons">
+      <button id="yesButton" class="button yes-button">YES</button>
+      <button id="noButton" class="button no-button">NO</button>
+    </div>
+  </section>
+
+  <!-- PAGE 2: THE THREE GIFTS -->
+  <section id="giftsPage" class="page">
+    <p class="eyebrow">a little something for you</p>
+    <h1>I knew you'd say yes ♥</h1>
+    <div class="cute-doodle gift-doodle">૮꒰ ˶• ༝ •˶꒱ა ♡</div>
+    <p class="page-subtitle">Choose a gift...</p>
+
+    <div class="gift-grid">
+      <button class="gift-card" data-open="memoriesPage">
+        <span class="gift-emoji">🎁</span>
+        <span>GIFT 1</span>
+      </button>
+
+      <button class="gift-card" data-open="musicPage">
+        <span class="gift-emoji">🎀</span>
+        <span>GIFT 2</span>
+      </button>
+
+      <button class="gift-card" data-open="letterPage">
+        <span class="gift-emoji">💌</span>
+        <span>GIFT 3</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 3: PHOTOBOOTH MEMORIES -->
+  <section id="memoriesPage" class="page">
+    <p class="eyebrow">little moments</p>
+    <h1>Captured memories</h1>
+    <p class="page-subtitle">A few pictures I wanted to keep ♡</p>
+
+    <div class="photo-booth">
+      <div class="photo-strip">
+        <div class="photo-frame"><img src="memory 1.jpg" alt="Memory 1"><span>♡</span></div>
+        <div class="photo-frame"><img src="memory 2.jpg" alt="Memory 2"><span>♡</span></div>
+        <div class="photo-frame"><img src="memory 3.jpg" alt="Memory 3"><span>♡</span></div>
+        <div class="photo-frame"><img src="memory 4.jpg" alt="Memory 4"><span>♡</span></div>
+        <small>♡ little moments ♡</small>
       </div>
 
-      <div class="cute-doodle" aria-hidden="true">૮ ˶ᵔ ᵕ ᵔ˶ ა</div>
-      <h1 id="question">Will you be my girlfriend? ♥</h1>
-      <p id="questionMessage" class="question-message">I have a little surprise for you...</p>
-
-      <div class="buttons">
-        <button id="yesButton" class="button yes-button">YES</button>
-        <button id="noButton" class="button no-button">NO</button>
+      <div class="photo-strip">
+        <div class="photo-frame"><img src="memory 5.jpg" alt="Memory 5"><span>♡</span></div>
+        <div class="photo-frame"><img src="memory 6.jpg" alt="Memory 6"><span>♡</span></div>
+        <div class="photo-frame"><img src="memory 7.jpg" alt="Memory 7"><span>♡</span></div>
+        <div class="photo-frame"><img src="memory 8.jpg" alt="Memory 8"><span>♡</span></div>
+        <small>♡ just for you ♡</small>
       </div>
-    </section>
+    </div>
 
-    <!-- PAGE 2: THE THREE GIFTS -->
-    <section id="giftsPage" class="page">
-      <p class="eyebrow">a little something for you</p>
-      <h1>I knew you'd say yes ♥</h1>
-      <div class="cute-doodle gift-doodle" aria-hidden="true">૮꒰ ˶• ༝ •˶꒱ა ♡</div>
-      <p class="page-subtitle">Choose a gift...</p>
+    <button class="button back-button" data-open="giftsPage">Go back</button>
+  </section>
 
-      <div class="gift-grid">
-        <button class="gift-card" data-open="memoriesPage">
-          <span class="gift-emoji">🎁</span>
-          <span>GIFT 1</span>
-        </button>
-        <button class="gift-card" data-open="musicPage">
-          <span class="gift-emoji">🎀</span>
-          <span>GIFT 2</span>
-        </button>
-        <button class="gift-card" data-open="letterPage">
-          <span class="gift-emoji">💌</span>
-          <span>GIFT 3</span>
-        </button>
-      </div>
-    </section>
+  <!-- PAGE 4: MUSIC -->
+  <section id="musicPage" class="page">
+    <p class="eyebrow">press play ♡</p>
+    <h1>A song that reminds me of us</h1>
 
-    <!-- PAGE 3: PHOTOBOOTH MEMORIES -->
-    <section id="memoriesPage" class="page">
-      <p class="eyebrow">little moments</p>
-      <h1>Captured memories</h1>
-      <p class="page-subtitle">A few pictures I wanted to keep ♡</p>
-
-      <div class="photo-booth" aria-label="Photo booth picture collection">
-        <div class="photo-strip">
-          <div class="photo-frame"><img src="memory1.jpg" alt="Memory 1"><span>♡</span></div>
-          <div class="photo-frame"><img src="memory2.jpg" alt="Memory 2"><span>♡</span></div>
-          <div class="photo-frame"><img src="memory3.jpg" alt="Memory 3"><span>♡</span></div>
-          <div class="photo-frame"><img src="memory4.jpg" alt="Memory 4"><span>♡</span></div>
-          <small>♡ little moments ♡</small>
-        </div>
-        <div class="photo-strip">
-          <div class="photo-frame"><img src="memory5.jpg" alt="Memory 5"><span>♡</span></div>
-          <div class="photo-frame"><img src="memory6.jpg" alt="Memory 6"><span>♡</span></div>
-          <div class="photo-frame"><img src="memory7.jpg" alt="Memory 7"><span>♡</span></div>
-          <div class="photo-frame"><img src="memory8.jpg" alt="Memory 8"><span>♡</span></div>
-          <small>♡ just for you ♡</small>
-        </div>
-      </div>
-      <button class="button back-button" data-open="giftsPage">Go back</button>
-    </section>
-
-    <!-- PAGE 4: MUSIC -->
-    <section id="musicPage" class="page">
-      <p class="eyebrow">press play ♡</p>
-      <h1>A song that reminds me of us</h1>
-
-      <div class="music-layout">
-        <!-- Vinyl record on the side, like the reference video -->
-        <div class="record-card">
-          <div class="record" aria-label="Decorative vinyl record">
-            <div class="record-label">♡</div>
-          </div>
-        </div>
-
-        <div class="song-card">
-          <div class="album-art">
-            <div class="album-title">NO. 1<br>PARTY<br>ANTHEM</div>
-            <div class="album-artist">ARCTIC MONKEYS · AM</div>
-          </div>
-          <div class="song-details">
-            <strong>No. 1 Party Anthem</strong>
-            <span>Arctic Monkeys</span>
-          </div>
-          <iframe
-            class="spotify-player"
-            src="https://open.spotify.com/embed/track/5TTGoX70AFrTvuEtqHK37S?utm_source=generator"
-            title="No. 1 Party Anthem by Arctic Monkeys on Spotify"
-            width="100%" height="152"
-            frameborder="0"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy">
-          </iframe>
+    <div class="music-layout">
+      <div class="record-card">
+        <div class="record">
+          <div class="record-label">♡</div>
         </div>
       </div>
 
-      <button class="button back-button" data-open="giftsPage">Back</button>
-    </section>
+      <div class="song-card">
+        <div class="album-art">
+          <div class="album-title">NO. 1<br>PARTY<br>ANTHEM</div>
+          <div class="album-artist">ARCTIC MONKEYS · AM</div>
+        </div>
 
-    <!-- PAGE 5: THE LETTER -->
-    <section id="letterPage" class="page">
-      <p class="eyebrow">something from me to you</p>
-      <h1>A little letter ♡</h1>
-      <article class="letter-paper">
-        <div class="kiss kiss-one">💋</div>
-        <div class="kiss kiss-two">💋</div>
-        <p class="letter-greeting">Dear you,</p>
-        <p>
-          <!-- Replace this placeholder with your own paragraph. -->
-          WRITE YOUR LETTER HERE. You can make this as long or as personal
-          as you want. Just replace this text with your own words.
-        </p>
-        <p class="letter-signoff">With love,</p>
-        <p class="letter-signature">♡ Your name ♡</p>
-      </article>
-      <button class="button back-button" data-open="giftsPage">Back</button>
-    </section>
+        <div class="song-details">
+          <strong>No. 1 Party Anthem</strong>
+          <span>Arctic Monkeys</span>
+        </div>
 
-  </main>
+        <iframe
+          class="spotify-player"
+          src="https://open.spotify.com/embed/track/5TTGoX70AFrTvuEtqHK37S?utm_source=generator"
+          title="No. 1 Party Anthem by Arctic Monkeys"
+          width="100%"
+          height="152"
+          frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
 
-  <script src="script.js"></script>
-</body>
-</html>
+    <button class="button back-button" data-open="giftsPage">Back</button>
+  </section>
+
+  <!-- PAGE 5: THE LETTER -->
+  <section id="letterPage" class="page">
+    <p class="eyebrow">something from me to you</p>
+    <h1>A little letter ♡</h1>
+
+    <article class="letter-paper">
+      <div class="kiss kiss-one">💋</div>
+      <div class="kiss kiss-two">💋</div>
+
+      <p class="letter-greeting">Dear Margarita,</p>
+
+      <p>
+        If u got this far then you’ve probably pressed yes and you actually wanna be my girlfriend!!! I want you to know that I truly care about you so much and ive never felt this way with anyone before. You make me feel seen, loved and like I actually matter. Im always gonna be by your side no matter what and im genuinely never leaving b cim right where I wanna be. I love when you gaslight me, when you ragebait me, when you tell me all the little details about  your day even when u think they don’t matter, they always matter to me. Everytime I look into your eyes I feel like I can js wonder in them for hours on end, everytime I look at you I wanna kiss every part of you that you might be insecure about, not like as much or genuinely anything, cs I love you. You’ve never made me feel unsure about how I feel, if I can trust you, if I can open up to you. You make me feel safe in ways that I cannot describe and that’s one of the most import things. I hope that you truly feel the same way and that you understand how much you  truly mean to me. I don’t think that I can even put into words how you make me feel. I might sometimes just act stupid asf but you’ve never judged me for being weird or anything and I truly value that so much. I love you soooo much so please don’t get stolen by monkeys!!
+      </p>
+
+      <p class="letter-signoff">With lots of love,</p>
+      <p class="letter-signature">♡ Sofia ♡</p>
+    </article>
+
+    <button class="button back-button" data-open="giftsPage">Back</button>
+  </section>
+
+</main>

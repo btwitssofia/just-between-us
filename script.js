@@ -1,8 +1,8 @@
-// -----------------------------------------
+
 // PAGE NAVIGATION
-// Each gift opens its own page. The Back
-// buttons take her back to the gift choices.
-// -----------------------------------------
+// Each gift opens its own page.
+// The Back buttons return to the gift choices.
+
 function showPage(pageId) {
   document.querySelectorAll(".page").forEach(function(page) {
     page.classList.remove("active");
@@ -12,16 +12,15 @@ function showPage(pageId) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// Connect every gift and Back button to its page.
+// Connect every gift and Back button.
 document.querySelectorAll("[data-open]").forEach(function(button) {
   button.addEventListener("click", function() {
     showPage(button.dataset.open);
   });
 });
 
-// -----------------------------------------
 // YES AND NO BUTTONS
-// -----------------------------------------
+
 const yesButton = document.getElementById("yesButton");
 const noButton = document.getElementById("noButton");
 const question = document.getElementById("question");
@@ -43,7 +42,7 @@ noButton.addEventListener("click", function() {
   questionMessage.textContent = noMessages[noClicks % noMessages.length];
   noClicks += 1;
 
-  // Make YES grow a little each time, without removing the NO button.
+  // Make YES grow a little each time.
   yesScale = Math.min(yesScale + 0.16, 2.1);
   yesButton.style.transform = "scale(" + yesScale + ")";
 });
@@ -52,11 +51,8 @@ yesButton.addEventListener("click", function() {
   showPage("giftsPage");
 });
 
-// -----------------------------------------
 // FLOATING HEARTS
-// Create a new heart now and then, then
-// remove it after it floats off the screen.
-// -----------------------------------------
+
 const heartsContainer = document.querySelector(".hearts");
 
 function createHeart() {
